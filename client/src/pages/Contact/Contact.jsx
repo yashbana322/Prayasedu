@@ -92,7 +92,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4>Campus Address</h4>
-                    <p>Prayas Public School<br />Your Address Line 1<br />City, State — PIN Code</p>
+                    <p>Prayas Public School<br />Gat No 393, Barge Vasti Road, Gaon<br />Medankarwadi, Chimbli, Pune, Maharashtra 410505</p>
                   </div>
                 </article>
 
@@ -102,7 +102,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4>Phone</h4>
-                    <p>+91 XXXXX XXXXX<br />+91 XXXXX XXXXX</p>
+                    <p>+91 84129 73733 (Chimbli Preschool)<br />096578 16657 (Prayas Educational Foundation)</p>
                   </div>
                 </article>
 
@@ -111,8 +111,8 @@ export default function Contact() {
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                   </div>
                   <div>
-                    <h4>Email</h4>
-                    <p>info@prayasedu.org<br />admissions@prayasedu.org</p>
+                    <h4>Email & Portal</h4>
+                    <p>info@prayasedu.org<br /><a href="https://prayasedu.org/chimbli-preschool/" target="_blank" rel="noopener noreferrer">prayasedu.org/chimbli-preschool</a></p>
                   </div>
                 </article>
 
@@ -212,17 +212,16 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            {/* Replace the src with your actual Google Maps embed URL */}
             <iframe
               className="map-iframe"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.0!2d75.8!3d26.9!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDU0JzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+              src="https://maps.google.com/maps?q=Prayas+Public+School+Gat+No+393+Barge+Vasti+Road+Medankarwadi+Chimbli+Pune+Maharashtra+410505&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="450"
               style={{ border: 0, borderRadius: 'var(--radius-lg)' }}
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Prayas Public School Location"
+              title="Prayas Public School, Chimbli, Pune Location"
             />
           </motion.div>
         </div>

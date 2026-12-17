@@ -1,267 +1,1088 @@
 /* ============================================
-   ABOUT PAGE
+   ABOUT PAGE — Prayas Public School
+   Lottie Intro + Scrollable Full-Screen Pool
+   Palette & Type matched to reference ("Let's Make Something Fun.")
    ============================================ */
 
-/* ---- Page Hero (reusable for all inner pages) ---- */
-.page-hero {
-  padding: var(--space-12) 0 var(--space-8);
-  background: linear-gradient(
-    180deg,
-    var(--color-navy-800) 0%,
-    var(--color-navy-900) 100%
-  );
+.about-page {
+  /* ---- CSS Variables for Colors (Themeable) ---- */
+  --about-lavender: #DDD8F6;
+  --about-lavender-soft: #ECE9FA;
+  --about-aqua: #DDF2F4;
+  --about-butter: #FDF3D7;
+  --about-cream: #FAF8F4;
+  --about-white: #FFFFFF;
+
+  --about-ink: #18181F;
+  --about-ink-soft: #434150;
+  --about-ink-muted: #6E6C7A;
+  --about-teal: #0D5A66;
+
+  --about-rule: rgba(24, 24, 31, 0.12);
+
+  /* ---- Typography (Matched to reference screenshot) ---- */
+  --about-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --about-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* ---- Motion ---- */
+  --about-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --about-nav-h: 90px;
+
+  background-color: var(--about-lavender);
+  color: var(--about-ink);
+  font-family: var(--about-font-body);
+  padding-top: 10px;
   position: relative;
-  overflow: hidden;
+  z-index: 1;
 }
 
-.page-hero::before {
-  content: '';
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  font-family: var(--about-font-display);
+  color: var(--about-ink);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.about-page p {
+  font-family: var(--about-font-body);
+}
+
+/* ============================================
+   0. LOTTIE SKY STAGE + ANIMATED "ABOUT US"
+   ============================================ */
+.about-sky-stage {
+  position: relative;
+  height: calc(100vh - var(--about-nav-h));
+  min-height: 520px;
+  width: 100%;
+  overflow: hidden;
+  background-color: #7ECBF5;
+}
+
+.about-sky-player,
+.about-sky-player svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.about-sky-overlay {
   position: absolute;
-  top: -40%;
-  right: -20%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.04), transparent 70%);
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4);
   pointer-events: none;
 }
 
-.page-hero h1 {
-  max-width: 700px;
+.about-sky-kicker {
+  font-family: var(--about-font-display);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 500;
+  color: rgba(24, 24, 31, 0.72);
+  background-color: rgba(255, 255, 255, 0.78);
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
   margin-bottom: var(--space-2);
 }
 
-.page-hero__desc {
-  max-width: 600px;
-  font-size: 1.1rem;
+.about-sky-title {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.22em;
+  font-family: var(--about-font-display);
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--about-ink);
+  text-shadow: 0 8px 32px rgba(255, 255, 255, 0.45);
+  margin-bottom: var(--space-4);
+  perspective: 600px;
 }
 
-/* ---- Vision / Mission ---- */
-.vision-grid {
+.about-sky-word {
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.1em;
+}
+
+.about-sky-space {
+  display: none;
+}
+
+.about-sky-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.about-sky-underline {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -4px;
+  width: 92%;
+  height: 16px;
+  color: var(--about-teal);
+  pointer-events: none;
+}
+
+.about-sky-scroll {
+  font-family: var(--about-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--about-ink);
+  background-color: rgba(255, 255, 255, 0.72);
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+}
+
+.about-lottie-intro__skip {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  background-color: #18181F;
+  color: #FFFFFF;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-lottie-intro__skip:hover {
+  background-color: #0D5A66;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   1. FULL-SCREEN SCROLLABLE POOL HERO
+   ============================================ */
+.about-pool-track {
+  position: relative;
+  height: 155vh;
+  background-color: var(--about-lavender);
+}
+
+.about-pool-sticky {
+  position: sticky;
+  top: var(--about-nav-h);
+  height: calc(100vh - var(--about-nav-h));
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--about-lavender);
+}
+
+.about-pool-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  transform-origin: center center;
+  will-change: transform;
+  transition: border-radius 280ms var(--about-ease);
+}
+
+.about-pool-frame.is-rounded {
+  border-radius: 28px;
+}
+
+.about-pool-hint {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  pointer-events: none;
+  background-color: rgba(250, 248, 244, 0.92);
+  color: var(--about-ink);
+  font-family: var(--about-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 16px rgba(13, 90, 102, 0.2);
+}
+
+.about-pool-caption {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 var(--space-3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 360ms var(--about-ease), transform 360ms var(--about-ease);
+}
+
+.about-pool-caption.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-display-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--about-font-display);
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.about-display-hero__primary {
+  color: var(--about-ink);
+}
+
+.about-display-hero__muted {
+  color: var(--about-ink-muted);
+}
+
+/* ============================================
+   2. SCHOOL STORY INTRO BAND
+   ============================================ */
+.about-hero {
+  background-color: var(--about-lavender);
+  padding: var(--space-10) 0;
+}
+
+.about-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.about-pill-tag {
+  display: inline-block;
+  font-family: var(--about-font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--about-ink);
+  background-color: var(--about-white);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+
+.about-hero__title {
+  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  margin-bottom: var(--space-3);
+}
+
+.about-hero__accent {
+  color: var(--about-teal);
+}
+
+.about-hero__lead {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--about-ink-soft);
+  max-width: 544px;
+}
+
+.about-hero__pebbles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.about-pebble {
+  padding: var(--space-3);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-pebble--lavender {
+  background-color: var(--about-white);
+}
+
+.about-pebble--aqua {
+  background-color: var(--about-aqua);
+}
+
+.about-pebble--butter {
+  background-color: var(--about-butter);
+}
+
+.about-pebble--lavender-soft {
+  background-color: var(--about-lavender-soft);
+}
+
+.about-pebble__num {
+  font-family: var(--about-font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--about-ink);
+}
+
+.about-pebble__label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--about-ink-muted);
+}
+
+/* ============================================
+   SHARED SECTIONS
+   ============================================ */
+.about-section {
+  padding: var(--space-10) 0;
+}
+
+.about-section--cream {
+  background-color: var(--about-cream);
+}
+
+.about-section--lavender {
+  background-color: var(--about-lavender);
+}
+
+.about-section--aqua {
+  background-color: var(--about-aqua);
+}
+
+.about-section__header {
+  max-width: 640px;
+  margin-bottom: var(--space-6);
+}
+
+.about-kicker {
+  display: inline-block;
+  font-family: var(--about-font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--about-teal);
+  margin-bottom: var(--space-1);
+}
+
+.about-section__header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  margin-bottom: var(--space-2);
+}
+
+.about-section__header p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--about-ink-muted);
+}
+
+/* ============================================
+   3. VISION & MISSION
+   ============================================ */
+.about-spread {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
 }
 
-.vision-card {
-  padding: var(--space-5);
+.about-spread__page {
+  padding: var(--space-4);
+  border-radius: 24px;
 }
 
-.vision-card__icon {
-  width: 56px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.15);
-  border-radius: var(--radius-md);
-  color: var(--color-accent);
-  margin-bottom: var(--space-3);
+.about-spread__page--lavender {
+  background-color: var(--about-lavender-soft);
 }
 
-.vision-card h3 {
-  font-family: var(--font-accent);
-  font-size: 1.3rem;
+.about-spread__page--aqua {
+  background-color: var(--about-aqua);
+}
+
+.about-spread__num {
+  display: inline-block;
+  font-family: var(--about-font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--about-ink-muted);
   margin-bottom: var(--space-2);
 }
 
-/* ---- Timeline ---- */
-.timeline {
+.about-spread__page h3 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.about-spread__page p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--about-ink-soft);
+}
+
+/* ============================================
+   4. INTERACTIVE SCHOOL JOURNEY
+   ============================================ */
+.about-journey {
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.about-journey__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.about-year-btn {
   position: relative;
-  padding: var(--space-5) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 16px;
+  background-color: transparent;
+  color: var(--about-ink-muted);
+  transition: color 180ms var(--about-ease);
 }
 
-.timeline__line {
+.about-year-btn:hover {
+  color: var(--about-ink);
+}
+
+.about-year-btn.is-active {
+  color: var(--about-ink);
+}
+
+.about-year-btn.is-active.is-lavender {
+  background-color: var(--about-white);
+}
+
+.about-year-btn.is-active.is-aqua {
+  background-color: var(--about-aqua);
+}
+
+.about-year-btn.is-active.is-butter {
+  background-color: var(--about-butter);
+}
+
+.about-year-btn__bg {
   position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--color-gold-500) 15%,
-    var(--color-gold-500) 85%,
-    transparent
-  );
-  transform: translateX(-50%);
+  inset: 0;
+  border-radius: 16px;
+  z-index: 0;
 }
 
-.timeline__item {
+.about-year-btn__bg--lavender {
+  background-color: var(--about-white);
+}
+
+.about-year-btn__bg--aqua {
+  background-color: var(--about-aqua);
+}
+
+.about-year-btn__bg--butter {
+  background-color: var(--about-butter);
+}
+
+.about-year-btn__year,
+.about-year-btn__title {
   position: relative;
-  width: 50%;
-  padding: var(--space-3) var(--space-4);
-}
-
-.timeline__item--left {
-  padding-right: var(--space-6);
-  text-align: right;
-}
-
-.timeline__item--right {
-  margin-left: 50%;
-  padding-left: var(--space-6);
-}
-
-.timeline__dot {
-  position: absolute;
-  top: var(--space-4);
-  width: 14px;
-  height: 14px;
-  background: var(--color-gold-500);
-  border: 3px solid var(--color-navy-800);
-  border-radius: 50%;
   z-index: 1;
 }
 
-.timeline__item--left .timeline__dot {
-  right: -7px;
+.about-year-btn__year {
+  font-family: var(--about-font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
 }
 
-.timeline__item--right .timeline__dot {
-  left: -7px;
-}
-
-.timeline__card {
-  padding: var(--space-3);
-}
-
-.timeline__year {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--color-accent);
-  line-height: 1;
-  display: block;
-  margin-bottom: var(--space-1);
-}
-
-.timeline__title {
-  font-family: var(--font-accent);
-  font-size: 1.1rem;
+.about-year-btn__title {
+  font-family: var(--about-font-body);
+  font-size: 1rem;
   font-weight: 600;
-  margin-bottom: var(--space-1);
 }
 
-.timeline__desc {
-  font-size: 0.9rem;
+.about-journey__stage {
+  padding: var(--space-5);
+  border-radius: 28px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 240ms var(--about-ease);
 }
 
-/* ---- Values ---- */
-.values-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-3);
+.about-journey__stage--lavender {
+  background-color: var(--about-white);
 }
 
-.values-card {
-  text-align: center;
-  padding: var(--space-4) var(--space-3);
+.about-journey__stage--aqua {
+  background-color: var(--about-aqua);
 }
 
-.values-card__icon {
-  font-size: 2.2rem;
-  display: block;
+.about-journey__stage--butter {
+  background-color: var(--about-butter);
+}
+
+.about-journey__progress {
+  width: 100%;
+  height: 4px;
+  flex-shrink: 0;
+  background-color: rgba(24, 24, 31, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+
+.about-journey__progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--about-ink);
+  transform-origin: left center;
+  transition: transform 280ms var(--about-ease);
+}
+
+.about-journey__content {
+  animation: aboutFadeSlide 220ms var(--about-ease);
+}
+
+@keyframes aboutFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.about-journey__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
   margin-bottom: var(--space-2);
 }
 
-.values-card__title {
-  font-family: var(--font-accent);
-  font-size: 1.05rem;
+.about-journey__chapter {
+  font-size: 0.9375rem;
   font-weight: 600;
-  margin-bottom: var(--space-1);
+  color: var(--about-ink-muted);
 }
 
-.values-card__desc {
-  font-size: 0.88rem;
+.about-journey__year-big {
+  font-family: var(--about-font-display);
+  font-size: 2.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--about-ink);
 }
 
-/* ---- Achievements ---- */
-.achievements-grid {
+.about-journey__title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.about-journey__desc {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--about-ink);
+  margin-bottom: var(--space-2);
+}
+
+.about-journey__detail {
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--about-ink-soft);
+}
+
+.about-journey__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(24, 24, 31, 0.1);
+}
+
+.about-journey__nav-btn {
+  background-color: rgba(24, 24, 31, 0.06);
+  color: var(--about-ink);
+  font-family: var(--about-font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  transition: background-color 160ms var(--about-ease);
+}
+
+.about-journey__nav-btn:hover:not(:disabled) {
+  background-color: rgba(24, 24, 31, 0.12);
+}
+
+.about-journey__nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   5. CORE VALUES (One-by-One Scroll Story Deck)
+   ============================================ */
+.about-values-track {
+  position: relative;
+  height: 360vh;
+  background-color: var(--about-cream);
+}
+
+.about-values-sticky {
+  position: sticky;
+  top: var(--about-nav-h);
+  height: calc(100vh - var(--about-nav-h));
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--about-cream);
+  background-image: radial-gradient(rgba(24, 24, 31, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: background-color 400ms var(--about-ease);
+}
+
+.about-values-sticky--butter { background-color: #FDF9EC; }
+.about-values-sticky--coral { background-color: #FDF3EF; }
+.about-values-sticky--sky { background-color: #F1F7FC; }
+.about-values-sticky--sage { background-color: #F0F7F2; }
+.about-values-sticky--lilac { background-color: #F4F1FC; }
+.about-values-sticky--mint { background-color: #EFF9F4; }
+
+.about-values-stage {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: var(--space-8);
+  align-items: center;
 }
 
-.achievement-card {
-  text-align: center;
-  padding: var(--space-4) var(--space-3);
+.about-deck {
+  position: relative;
+  height: 400px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.achievement-card__trophy {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto var(--space-2);
+.about-deck__card {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(24, 24, 31, 0.08);
+  box-shadow: 0 20px 48px rgba(24, 24, 31, 0.08);
+  will-change: transform, opacity;
+}
+
+.about-deck__card--butter {
+  background: linear-gradient(155deg, #FEF4D6 0%, #FCE6A6 100%);
+}
+
+.about-deck__card--coral {
+  background: linear-gradient(155deg, #FDEBE4 0%, #F9CFC0 100%);
+}
+
+.about-deck__card--sky {
+  background: linear-gradient(155deg, #EBF4FC 0%, #CAE3F7 100%);
+}
+
+.about-deck__card--sage {
+  background: linear-gradient(155deg, #EAF3EC 0%, #CEE5D4 100%);
+}
+
+.about-deck__card--lilac {
+  background: linear-gradient(155deg, #F0ECFA 0%, #DDD6F5 100%);
+}
+
+.about-deck__card--mint {
+  background: linear-gradient(155deg, #E8F6F0 0%, #C7EBD9 100%);
+}
+
+.about-deck__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.about-deck__tag {
+  font-family: var(--about-font-display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(24, 24, 31, 0.72);
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-right: auto;
+}
+
+.about-deck__center {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.15);
-  border-radius: 50%;
+  flex: 1;
+  pointer-events: none;
 }
 
-.achievement-card h4 {
-  font-family: var(--font-accent);
-  font-size: 1rem;
+.about-deck__art {
+  width: 180px;
+  height: 180px;
+  color: rgba(24, 24, 31, 0.24);
+}
+
+.about-deck__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--about-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-deck__num {
+  font-family: var(--about-font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(24, 24, 31, 0.45);
+}
+
+.about-deck__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-deck__word {
+  font-family: var(--about-font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--about-ink);
+}
+
+.about-deck__sub {
+  font-size: 0.9375rem;
   font-weight: 600;
+  color: rgba(24, 24, 31, 0.58);
+}
+
+.about-deck-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-deck-info__heading {
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  line-height: 1.12;
+  margin-bottom: var(--space-3);
+}
+
+.about-deck-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.about-deck-dot {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--about-lavender-soft);
+  color: var(--about-ink-muted);
+  font-family: var(--about-font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 180ms var(--about-ease), color 180ms var(--about-ease);
+}
+
+.about-deck-dot.is-active {
+  background-color: var(--about-ink);
+  color: var(--about-white);
+}
+
+.about-deck-info__body {
+  animation: aboutFadeSlide 260ms var(--about-ease);
+}
+
+.about-deck-info__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.about-deck-badge {
+  font-family: var(--about-font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  color: var(--about-ink);
+}
+
+.about-deck-badge--butter { background-color: #FCE6A6; }
+.about-deck-badge--coral { background-color: #F9CFC0; }
+.about-deck-badge--sky { background-color: #CAE3F7; }
+.about-deck-badge--sage { background-color: #CEE5D4; }
+.about-deck-badge--lilac { background-color: #DDD6F5; }
+.about-deck-badge--mint { background-color: #C7EBD9; }
+
+.about-deck-info__title {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.about-deck-info__hook {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--about-ink);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+}
+
+.about-deck-info__practice {
+  background-color: var(--about-lavender-soft);
+  border-radius: 20px;
+  padding: var(--space-3);
+}
+
+.about-deck-info__label {
+  display: block;
+  font-family: var(--about-font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--about-teal);
   margin-bottom: 4px;
 }
 
-.achievement-card__year {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--color-accent) !important;
+.about-deck-info__practice p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--about-ink-soft);
+}
+
+/* ============================================
+   6. RECOGNITION & CAMPUS INVITE
+   ============================================ */
+.about-awards {
+  list-style: none;
+  border-top: 1px solid var(--about-rule);
+  margin-bottom: var(--space-6);
+}
+
+.about-awards__row {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--about-rule);
+}
+
+.about-awards__year {
+  font-family: var(--about-font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--about-teal);
+}
+
+.about-awards__title {
+  font-family: var(--about-font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--about-ink);
+}
+
+.about-awards__link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(13, 90, 102, 0.35);
+}
+
+.about-awards__link:hover {
+  color: var(--about-teal);
+  text-decoration-color: var(--about-teal);
+}
+
+.about-awards__org {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--about-ink-muted);
+  text-align: right;
+}
+
+.about-cta {
+  background-color: var(--about-lavender);
+  border-radius: 28px;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.about-cta h3 {
+  font-size: 1.5rem;
   margin-bottom: 4px;
 }
 
-.achievement-card__org {
-  font-size: 0.82rem;
-  color: var(--color-text-muted) !important;
+.about-cta p {
+  font-size: 1rem;
+  color: var(--about-ink-soft);
 }
 
-/* ---- Responsive ---- */
-@media (max-width: 1024px) {
-  .achievements-grid {
-    grid-template-columns: repeat(2, 1fr);
+.about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--about-font-display);
+  font-size: 0.96875rem;
+  font-weight: 500;
+  transition: background-color 160ms var(--about-ease), color 160ms var(--about-ease);
+}
+
+.about-btn--primary {
+  background-color: var(--about-ink);
+  color: var(--about-white);
+}
+
+.about-btn--primary:hover {
+  background-color: var(--about-teal);
+  color: var(--about-white);
+}
+
+.about-btn--secondary {
+  background-color: var(--about-white);
+  color: var(--about-ink);
+}
+
+.about-btn--secondary:hover {
+  background-color: var(--about-butter);
+  color: var(--about-ink);
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .about-pool-track,
+  .about-values-track {
+    height: auto;
+  }
+
+  .about-values-sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    padding: var(--space-8) 0;
+  }
+
+  .about-pool-frame,
+  .about-journey__progress-fill,
+  .about-journey__content {
+    transition: none;
+    animation: none;
+  }
+
+  .about-lottie-intro__skip,
+  .about-year-btn,
+  .about-journey__stage,
+  .about-journey__nav-btn,
+  .about-btn {
+    transition: none;
   }
 }
 
-@media (max-width: 768px) {
-  .vision-grid {
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+@media (max-width: 1024px) {
+  .about-hero__grid,
+  .about-journey,
+  .about-values-stage {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .about-deck {
+    height: 300px;
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-section,
+  .about-hero {
+    padding: var(--space-6) 0;
+  }
+
+  .about-hero__pebbles,
+  .about-spread,
+  .about-values-mosaic {
     grid-template-columns: 1fr;
   }
 
-  .timeline__line {
-    left: 24px;
+  .about-awards__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
-  .timeline__item,
-  .timeline__item--left,
-  .timeline__item--right {
-    width: 100%;
-    margin-left: 0;
-    padding-left: var(--space-7);
-    padding-right: 0;
+  .about-awards__org {
     text-align: left;
   }
 
-  .timeline__dot {
-    left: 17px !important;
-    right: auto !important;
-  }
-
-  .values-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .achievements-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .values-grid {
-    grid-template-columns: 1fr;
+  .about-cta {
+    padding: var(--space-3);
   }
 }

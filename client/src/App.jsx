@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import MainLayout from './layouts/MainLayout'
 import ScrollToTop from './components/ScrollToTop'
+import SmoothScroll from './components/SmoothScroll/SmoothScroll'
 import CustomCursor from './components/CustomCursor/CustomCursor'
 import FluidBackground from './components/FluidBackground/FluidBackground'
 
@@ -30,7 +31,7 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <>
+    <SmoothScroll>
       <FluidBackground />
       <CustomCursor />
       <ScrollToTop />
@@ -50,6 +51,6 @@ export default function App() {
           </Suspense>
         </AnimatePresence>
       </MainLayout>
-    </>
+    </SmoothScroll>
   )
 }

@@ -5,22 +5,22 @@ import './Donate.css'
 
 const IMPACT_STORIES = [
   {
-    title: 'Scholarship for 50 Underprivileged Students',
-    desc: 'Your contributions enabled 50 deserving students from low-income families to access quality education at Prayas, changing their lives forever.',
-    metric: '50 Students',
-    year: '2024',
+    title: 'Chimbli Preschool & Early Learning',
+    desc: 'Supporting joyful early childhood education and school readiness for young learners in Chimbli and Medankarwadi, Pune.',
+    metric: 'Pre-school',
+    year: 'Early Years',
   },
   {
-    title: 'New STEM Lab Infrastructure',
-    desc: 'Donor funding helped us build a cutting-edge STEM and Robotics lab, enabling hands-on learning in AI, coding, and engineering.',
-    metric: '₹25L Raised',
-    year: '2023',
+    title: 'Support for Local & Underprivileged Children',
+    desc: 'Run by Prayas Educational Foundation, our community initiatives help local and underprivileged children access English-medium schooling.',
+    metric: 'Foundation',
+    year: 'Outreach',
   },
   {
-    title: 'Sports Complex Upgrade',
-    desc: 'Community generosity transformed our sports facilities with a synthetic track, indoor gymnasium, and professional coaching equipment.',
-    metric: '3 New Facilities',
-    year: '2022',
+    title: 'Experiential Classroom Resources',
+    desc: 'Community contributions help equip Nursery through Class 5 classrooms with storybooks, hands-on learning kits, and everyday supplies.',
+    metric: 'Nursery–5+',
+    year: 'Learning',
   },
 ]
 

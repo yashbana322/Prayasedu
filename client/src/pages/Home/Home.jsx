@@ -8,10 +8,10 @@ const LusionSection = lazy(() => import('../../components/LusionSection/LusionSe
 import './Home.css'
 
 const STATS = [
-  { number: '25+', label: 'Years of Excellence' },
-  { number: '2500+', label: 'Students Enrolled' },
-  { number: '150+', label: 'Expert Faculty' },
-  { number: '98%', label: 'Board Pass Rate' },
+  { number: '2017', label: 'Established in Chimbli' },
+  { number: 'English', label: 'Medium of Instruction' },
+  { number: 'Co-ed', label: 'Day School Format' },
+  { number: 'Pre–5+', label: 'Nursery to Class 5 & Up' },
 ]
 
 const PILLARS = [
@@ -19,42 +19,42 @@ const PILLARS = [
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
     ),
-    title: 'Academic Excellence',
-    desc: 'Rigorous CBSE curriculum enhanced with experiential learning, critical thinking frameworks, and personalized mentorship.',
+    title: 'Experiential Learning',
+    desc: 'English-medium education starting from pre-school and Nursery through Class 5 and primary levels with hands-on discovery.',
   },
   {
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/><path d="M8 12h.01"/><path d="M16 12h.01"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/></svg>
     ),
     title: 'Holistic Development',
-    desc: 'A balanced approach nurturing mind, body, and spirit through arts, athletics, mindfulness, and community service.',
+    desc: 'A balanced day-school approach nurturing curiosity, arts, outdoor play, and steady social confidence.',
   },
   {
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
     ),
     title: 'Values & Character',
-    desc: 'Building ethical leaders through integrity, empathy, and responsibility — values that define every Praysian.',
+    desc: 'Building ethical, kind young learners through everyday fairness, empathy, and community care.',
   },
   {
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
     ),
-    title: 'Future-Ready Skills',
-    desc: 'STEM labs, digital literacy, entrepreneurship programs, and global exchange partnerships prepare students for tomorrow.',
+    title: 'Accessible Education',
+    desc: 'Run by Prayas Educational Foundation with pre-school access and support initiatives for local and underprivileged children.',
   },
 ]
 
 const TESTIMONIALS = [
   {
-    quote: 'Prayas didn\'t just educate our daughter — they shaped her into a confident, compassionate leader. We couldn\'t have chosen a better school.',
+    quote: 'Prayas gave our child a warm, confident start in English-medium learning right here in Chimbli. The teachers know every child personally.',
     name: 'Meera & Rajesh Sharma',
-    role: 'Parents of Class XII Student',
+    role: 'Parents of Primary Student',
   },
   {
-    quote: 'The teachers here go beyond the textbooks. They truly care about every student\'s growth and make learning an exciting journey.',
+    quote: 'The teachers here go beyond textbooks with hands-on activities and stories. They truly care about every student\'s steady growth.',
     name: 'Ananya Verma',
-    role: 'Alumna, Batch of 2024',
+    role: 'Parent, Chimbli Preschool',
   },
   {
     quote: 'From academics to co-curriculars, Prayas provides an environment where children discover their passions and reach their full potential.',
@@ -292,17 +292,17 @@ export default function Home() {
               </h2>
               <div className="accent-bar" />
               <p>
-                Spread across acres of lush greenery, our state-of-the-art campus features
-                smart classrooms, advanced science and computer labs, a multi-sport complex,
-                performing arts centre, and tranquil reading gardens.
+                Located at Gat No 393, Barge Vasti Road, Medankarwadi, Chimbli, Pune, our
+                English-medium, co-educational day school is built around accessible education
+                and experiential learning from pre-school and Nursery through Class 5 and primary levels.
               </p>
               <ul className="campus__features">
-                <li>Smart Classrooms with Interactive Technology</li>
-                <li>Olympic-Standard Sports Complex</li>
-                <li>Advanced STEM & Robotics Lab</li>
-                <li>Performing Arts Auditorium (500+ seating)</li>
-                <li>Library with 15,000+ Volumes</li>
-                <li>Safe, CCTV-Monitored Environment</li>
+                <li>English-Medium Pre-school &amp; Nursery</li>
+                <li>Primary Classrooms (Class 1 to Class 5 &amp; Up)</li>
+                <li>Hands-On Experiential Learning Activities</li>
+                <li>Safe, Neighbourhood Co-ed Day School</li>
+                <li>Reading Corners &amp; Storytelling Spaces</li>
+                <li>Community Support via Prayas Educational Foundation</li>
               </ul>
               <Link to="/reach-out#tour" className="btn btn--primary">
                 Book a Campus Tour
@@ -332,8 +332,8 @@ export default function Home() {
                   delay={0.4} 
                 />
                 <ImageReveal 
-                  src="https://images.unsplash.com/photo-1427504494785-319ce83d5272?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Campus building" 
+                  src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop" 
+                  alt="Classroom learning tools" 
                   className="campus__img" 
                   delay={0.6} 
                 />
